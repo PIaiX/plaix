@@ -1,25 +1,24 @@
-import { useTranslation } from "react-i18next";
-import React, { useState } from "react";
+import { useState } from "react";
 import Col from "react-bootstrap/Col";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { Autoplay, FreeMode } from "swiper";
 import "swiper/css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import Globe from "../assets/imgs/icons/globe.svg";
 import List from "../assets/imgs/icons/list.svg";
+import CallbackForm from "../components/CallbackForm";
 import NewsBlock from "../components/NewsBlock";
 import Arrow from "../components/svg/Arrow";
 import Bg from "../components/svg/Bg";
 import Chart from "../components/svg/Chart";
-import FolderSvg2 from "../components/svg/FolderSvg2";
 import FolderSvg3 from "../components/svg/FolderSvg3";
 import Line from "../components/svg/Line";
 import LogotipsSvg from "../components/svg/LogotipsSvg";
 import Ticker from "../components/Ticker";
 import useObserver from "../hooks/useObserver";
-import CallbackForm from "../components/CallbackForm";
 
 const Home = () => {
   const { t } = useTranslation();
@@ -32,7 +31,6 @@ const Home = () => {
   });
 
   const [showCallback, setShowCallback] = useState(false);
-
   return (
     <main>
       <Container>
@@ -51,7 +49,8 @@ const Home = () => {
               <button
                 type="button"
                 className="btn-1"
-                onClick={() => setShowCallback(!showCallback)}
+                // onClick={() => setShowCallback(!showCallback)}
+                onClick={() => window.open('https://t.me/art_plaix', '_blank')}
               >
                 {t("Оставить заявку")}
               </button>
@@ -190,8 +189,8 @@ const Home = () => {
                     <img src={List} alt="List" className="crm-4-list" />
                   </div>
                 </div>
-                {}
-                {}
+                { }
+                { }
               </div>
             </Col>
             <Col xs={12} sm={6} lg={4} xxl={5}>
@@ -284,7 +283,7 @@ const Home = () => {
             <span className="me-2">{t("Посмотреть все проекты")}</span>
             <Arrow />
           </Link>
-          {}
+          { }
         </Container>
         <Swiper
           className="swiperProjects"
@@ -423,7 +422,7 @@ const Home = () => {
               </div>
             </div>
           </div>
-          {}
+          { }
         </section>
         {/* <section className="sec-home-5 mb-4">
           <h3>{t("Акции и спец. предложения")}</h3>
@@ -488,8 +487,9 @@ const Home = () => {
             </h2>
             <button
               type="button"
-              onClick={() => setShowCallback(!showCallback)}
+              // onClick={() => setShowCallback(!showCallback)}
               className="btn-1 mx-auto"
+              onClick={() => window.open('https://t.me/art_plaix', '_blank')}
             >
               {t("Оставить заявку")}
             </button>
