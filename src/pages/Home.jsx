@@ -19,6 +19,7 @@ import Line from "../components/svg/Line";
 import LogotipsSvg from "../components/svg/LogotipsSvg";
 import Ticker from "../components/Ticker";
 import useObserver from "../hooks/useObserver";
+import { Helmet } from "react-helmet";
 
 const Home = () => {
   const { t } = useTranslation();
@@ -33,6 +34,24 @@ const Home = () => {
   const [showCallback, setShowCallback] = useState(false);
   return (
     <main>
+      <Helmet>
+        <title>
+          Plaix - Разработка цифровых сервисов | Веб и мобильная разработка
+        </title>
+        <meta
+          name="description"
+          content="Plaix - студия веб и мобильной разработки. Создаем цифровые сервисы, интернет-магазины, мобильные приложения, B2B-продукты."
+        />
+        <meta
+          property="og:title"
+          content="Plaix - Разработка цифровых сервисов"
+        />
+        <meta
+          property="og:description"
+          content="Веб и мобильная разработка. Бэкенд и интеграции любой сложности. 100+ реализованных проектов."
+        />
+        <meta property="og:image" content="/favicon.png" />
+      </Helmet>
       <Container>
         <section className="sec-home-1 mb-45">
           <Bg className="bg" />
@@ -50,7 +69,7 @@ const Home = () => {
                 type="button"
                 className="btn-1"
                 // onClick={() => setShowCallback(!showCallback)}
-                onClick={() => window.open('https://t.me/art_plaix', '_blank')}
+                onClick={() => window.open("https://t.me/art_plaix", "_blank")}
               >
                 {t("Оставить заявку")}
               </button>
@@ -61,7 +80,7 @@ const Home = () => {
             >
               <h6 className="mb-4 mb-sm-5 mb-lg-0 pe-lg-5">
                 {t(
-                  "Веб и мобильная разработка. Бэкенд и интеграции любой сложности. Проектирование архитектуры и управление процессами."
+                  "Веб и мобильная разработка. Бэкенд и интеграции любой сложности. Проектирование архитектуры и управление процессами.",
                 )}
               </h6>
               <div>
@@ -109,7 +128,7 @@ const Home = () => {
                   <h3 className="mb-2 mb-md-3">{t("Web-разработка")}</h3>
                   <p>
                     {t(
-                      "Разрабатываем лендинги, интернет-магазины, web-сервисы. Берём на доработку и развитие."
+                      "Разрабатываем лендинги, интернет-магазины, web-сервисы. Берём на доработку и развитие.",
                     )}
                   </p>
                 </div>
@@ -122,7 +141,7 @@ const Home = () => {
                   <h3 className="mb-3">{t("Мобильные приложения")}</h3>
                   <p>
                     {t(
-                      "Создаём приложения для iOS и Android. Разрабатываем серверную часть и API."
+                      "Создаём приложения для iOS и Android. Разрабатываем серверную часть и API.",
                     )}
                   </p>
                 </div>
@@ -161,7 +180,7 @@ const Home = () => {
                   <h3 className="mb-3">{t("B2B-продукты")}</h3>
                   <p>
                     {t(
-                      "Делаем сервисы автоматизации и аналитики, CRM и ERP, кабинеты, чат-боты, уникальные решения по техзаданию"
+                      "Делаем сервисы автоматизации и аналитики, CRM и ERP, кабинеты, чат-боты, уникальные решения по техзаданию",
                     )}
                   </p>
                 </div>
@@ -189,8 +208,8 @@ const Home = () => {
                     <img src={List} alt="List" className="crm-4-list" />
                   </div>
                 </div>
-                { }
-                { }
+                {}
+                {}
               </div>
             </Col>
             <Col xs={12} sm={6} lg={4} xxl={5}>
@@ -199,7 +218,7 @@ const Home = () => {
                   <h3 className="mb-2 mb-md-3">{t("IT-субподряд")}</h3>
                   <p>
                     {t(
-                      "Решаем задачи на субподряде для digital-агентств и IT-компаний"
+                      "Решаем задачи на субподряде для digital-агентств и IT-компаний",
                     )}
                   </p>
                 </div>
@@ -222,7 +241,7 @@ const Home = () => {
                         </h3>
                         <p>
                           {t(
-                            "Проектируем суперудобные интерфейсы, опираясь на принципы UX/UI"
+                            "Проектируем суперудобные интерфейсы, опираясь на принципы UX/UI",
                           )}
                         </p>
                       </div>
@@ -237,7 +256,7 @@ const Home = () => {
                         <h3 className="mb-2 mb-md-3">{t("Продвижение")}</h3>
                         <p>
                           {t(
-                            "Выполняем весь комплекс работ по развитию и продвижению вашего проекта"
+                            "Выполняем весь комплекс работ по развитию и продвижению вашего проекта",
                           )}
                         </p>
                       </div>
@@ -249,7 +268,7 @@ const Home = () => {
                       </ul>
                       <p>
                         {t(
-                          "Поможем вам привлечь новых клиентов и продвинем сайт в поисковых системах"
+                          "Поможем вам привлечь новых клиентов и продвинем сайт в поисковых системах",
                         )}
                       </p>
                     </div>
@@ -271,7 +290,7 @@ const Home = () => {
           <h2 className="fw-6">{t("Проекты, которые говорят сами за себя")}</h2>
           <h4 className="fw-3">
             {t(
-              "Отвечаем за результат вместе с вами. Нам важно создавать рабочие"
+              "Отвечаем за результат вместе с вами. Нам важно создавать рабочие",
             )}
             <br />
             {t("решения и помогать компаниям приносить пользу.")}
@@ -283,7 +302,7 @@ const Home = () => {
             <span className="me-2">{t("Посмотреть все проекты")}</span>
             <Arrow />
           </Link>
-          { }
+          {}
         </Container>
         <Swiper
           className="swiperProjects"
@@ -388,7 +407,7 @@ const Home = () => {
               </ul>
               <h6 className="ms-3">
                 {t(
-                  "Обеспечиваем стабильность разработки за счет вовлечения команды профессионалов"
+                  "Обеспечиваем стабильность разработки за счет вовлечения команды профессионалов",
                 )}
               </h6>
             </div>
@@ -396,7 +415,7 @@ const Home = () => {
               <div className="box">
                 <h4 className="text-center text-lg-start">
                   {t(
-                    "Используем большой стек технологий для решения клиентских задач"
+                    "Используем большой стек технологий для решения клиентских задач",
                   )}
                 </h4>
                 <Row className="logotips" xs={2}>
@@ -422,7 +441,7 @@ const Home = () => {
               </div>
             </div>
           </div>
-          { }
+          {}
         </section>
         {/* <section className="sec-home-5 mb-4">
           <h3>{t("Акции и спец. предложения")}</h3>
@@ -489,7 +508,7 @@ const Home = () => {
               type="button"
               // onClick={() => setShowCallback(!showCallback)}
               className="btn-1 mx-auto"
-              onClick={() => window.open('https://t.me/art_plaix', '_blank')}
+              onClick={() => window.open("https://t.me/art_plaix", "_blank")}
             >
               {t("Оставить заявку")}
             </button>

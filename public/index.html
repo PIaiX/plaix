@@ -1,20 +1,193 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="ru" prefix="og: http://ogp.me/ns#">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico"/>
-    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml">
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
+
+    <!-- Viewport & Mobile optimization -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover"
+    />
     <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+
+    <!-- Primary Meta Tags -->
+    <title>
+      Plaix - Разработка цифровых сервисов | Веб и мобильная разработка
+    </title>
     <meta
       name="description"
-      content="Plaix"
+      content="Plaix - студия веб и мобильной разработки. Создаем цифровые сервисы, интернет-магазины, мобильные приложения, B2B-продукты. Бэкенд и интеграции любой сложности. 100+ реализованных проектов."
     />
+    <meta
+      name="keywords"
+      content="веб разработка, мобильные приложения, создание сайтов, цифровые сервисы, бэкенд разработка, IT субподряд, React, Node.js, Vue.js, iOS, Android, CRM, ERP, UX/UI дизайн"
+    />
+
+    <!-- Canonical & Alternate URLs -->
+    <link rel="canonical" href="https://plaix.ru/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://plaix.ru/" />
+    <meta
+      property="og:title"
+      content="Plaix - Разработка цифровых сервисов | Веб и мобильная разработка"
+    />
+    <meta
+      property="og:description"
+      content="Веб и мобильная разработка. Бэкенд и интеграции любой сложности. Проектирование архитектуры и управление процессами. 100+ реализованных проектов."
+    />
+    <meta property="og:image" content="https://plaix.ru/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Plaix - разработка цифровых сервисов"
+    />
+    <meta property="og:site_name" content="Plaix" />
+    <meta property="og:locale" content="ru_RU" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://plaix.ru/" />
+    <meta
+      name="twitter:title"
+      content="Plaix - Разработка цифровых сервисов | Веб и мобильная разработка"
+    />
+    <meta
+      name="twitter:description"
+      content="Веб и мобильная разработка. Бэкенд и интеграции любой сложности. 100+ реализованных проектов."
+    />
+    <meta name="twitter:image" content="https://plaix.ru/twitter-image.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Plaix - студия разработки цифровых сервисов"
+    />
+
+    <!-- Additional Meta Tags -->
+    <meta name="author" content="Plaix" />
+    <meta name="copyright" content="Plaix 2026" />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+    <meta
+      name="bingbot"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+
+    <!-- Structured Data / JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Plaix",
+        "url": "https://plaix.ru/",
+        "logo": "https://plaix.ru/logo.svg",
+        "description": "Студия веб и мобильной разработки цифровых сервисов",
+        "foundingDate": "2022",
+        "founders": [
+          {
+            "@type": "Person",
+            "name": "Основатели Plaix"
+          }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "RU"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "email": "contact@plaix.ru",
+          "availableLanguage": ["Russian"]
+        },
+        "sameAs": [
+          "https://vk.com/plaix",
+          "https://t.me/plaix",
+          "https://github.com/plaix"
+        ]
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Plaix",
+        "url": "https://plaix.ru/",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://plaix.ru/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        },
+        "description": "Студия разработки цифровых сервисов, веб и мобильных приложений"
+      }
+    </script>
+
+    <!-- Additional SEO -->
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="geo.region" content="RU" />
+    <meta name="geo.placename" content="Russia" />
+    <meta name="geo.position" content="55.7558;37.6173" />
+    <meta name="ICBM" content="55.7558, 37.6173" />
+
+    <!-- Sitemap & RSS -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      href="/blog/rss.xml"
+      title="Блог Plaix"
+    />
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/static/js/main.3b46cc03.js" as="script" />
+    <link rel="preload" href="/static/css/main.c8ba693d.css" as="style" />
+
+    <!-- Web App Manifest -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.webmanifest" />
-    <title>Plaix</title>
+
+    <!-- DNS Prefetch -->
+    <link rel="dns-prefetch" href="//www.google-analytics.com" />
+    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+
+    <!-- Styles -->
+    <link href="/static/css/main.c8ba693d.css" rel="stylesheet" />
+
+    <!-- Additional inline styles -->
+    <style>
+      .imageye-selected {
+        outline: 2px solid black !important;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5) !important;
+      }
+    </style>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      <strong
+        >Для работы этого сайта необходим JavaScript. Пожалуйста, включите
+        JavaScript в настройках браузера.</strong
+      >
+      <p>
+        Plaix - студия веб и мобильной разработки. Создаем цифровые сервисы,
+        интернет-магазины, мобильные приложения. Бэкенд и интеграции любой
+        сложности. Проектирование архитектуры и управление процессами.
+      </p>
+    </noscript>
     <div id="root"></div>
   </body>
 </html>
