@@ -6,8 +6,8 @@ import { ArrowUpRight, Check, CircleHelp, MessageCircle, Phone } from "lucide-re
 import { CtaBanner } from "@/components/CtaBanner";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { ArticleArt } from "@/components/art/ArticleArt";
 import { ServiceArt } from "@/components/art/ServiceArt";
+import { ArticleCover } from "@/components/ArticleCover";
 import { articlesForService } from "@/lib/articles";
 import {
   SITE,
@@ -199,7 +199,7 @@ export default async function ServicePage({ params }: Params) {
                   {relatedArticles.map((article) => (
                     <Link href={`/blog/${article.slug}`} className="related-article" key={article.slug}>
                       <div className="related-article__cover">
-                        <ArticleArt variant={article.cover} />
+                        <ArticleCover cover={article.cover} sizes="(max-width: 767px) 30vw, 145px" />
                       </div>
                       <div>
                         <span>{article.tag.name} · {article.reading}</span>

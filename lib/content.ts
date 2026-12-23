@@ -6,7 +6,7 @@ export const SITE = {
     "Plaix — студия веб и мобильной разработки. Создаём сайты, приложения, B2B-сервисы, интернет-магазины и цифровые продукты. 100+ реализованных проектов.",
   phone: "+7 (917) 255-50-60",
   phoneHref: "tel:+79172555060",
-  email: "contact@plaix.ru",
+  email: "in@plaix.ru",
   telegram: "https://t.me/app_plaix",
   telegramLabel: "@app_plaix",
   vk: "https://vk.com/plaix",
@@ -548,13 +548,16 @@ export const principles = [
 export const techStack = [
   "React",
   "Next.js",
+  "React Native",
   "TypeScript",
   "Node.js",
   "Express",
-  "MongoDB",
+  "NestJS",
   "PostgreSQL",
+  "MongoDB",
   "Vue",
   "Yii",
+  "Docker",
 ];
 
 export const clientNames = ["BD", "ОН", "Yoo.App", "Rowe", "Moonka", "Techlight", "Parfe"];

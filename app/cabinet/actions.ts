@@ -1,8 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { requireUser } from "@/lib/auth";
 import { createLead } from "@/lib/db";
+import { notifyNewLead } from "@/lib/notifications";
 import { cleanText, isContact, SERVICE_SLUGS } from "@/lib/validation";
 
 export type RequestFormState = { error?: string; successId?: string; success?: boolean };
@@ -34,6 +36,18 @@ export async function createRequestAction(
     revalidatePath("/cabinet");
     revalidatePath("/cabinet/requests");
     revalidatePath("/admin/leads");
+    after(async () => {
+      await notifyNewLead({
+        id: lead.id,
+        publicId: lead.publicId,
+        name: user.name,
+        contact,
+        service,
+        message,
+        source: "cabinet",
+        createdAt: new Date().toISOString(),
+      });
+    });
     return { success: true, successId: lead.publicId };
   } catch (error) {
     console.error("Failed to create cabinet request", error);

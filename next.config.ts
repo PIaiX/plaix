@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   agentRules: false,
+  serverExternalPackages: ["nodemailer"],
   turbopack: {
     root: process.cwd(),
   },

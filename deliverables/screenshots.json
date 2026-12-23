@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T16:53:07.626Z",
+  "generatedAt": "2026-12-23T08:32:04.754Z",
   "base": "http://127.0.0.1:3100",
   "files": [
     "deliverables/screenshots/desktop/home-top.png",
@@ -16,6 +16,7 @@
     "deliverables/screenshots/desktop/brief.jpg",
     "deliverables/screenshots/desktop/login.jpg",
     "deliverables/screenshots/desktop/privacy.jpg",
+    "deliverables/screenshots/desktop/credits.jpg",
     "deliverables/screenshots/desktop/not-found.jpg",
     "deliverables/screenshots/desktop/brief-validation.jpg",
     "deliverables/screenshots/desktop/brief-success.jpg",

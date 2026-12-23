@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { AbstractBackground } from "@/components/art/AbstractBackground";
 import { DonutChart } from "@/components/art/DonutChart";
+import { HeroBackground } from "@/components/art/HeroBackground";
 import { ServiceArt } from "@/components/art/ServiceArt";
 import { StackLogos } from "@/components/art/StackLogos";
 import { TeamArt } from "@/components/art/TeamArt";
@@ -63,7 +64,7 @@ export default function HomePage() {
 
       <div className="container">
         <section className="hero" aria-labelledby="hero-title">
-          <AbstractBackground id="hero" />
+          <HeroBackground />
           <div className="hero__content">
             <div className="hero__left">
               <h1 id="hero-title">

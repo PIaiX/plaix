@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, CalendarDays, Clock3 } from "lucide-react";
-import { ArticleArt } from "@/components/art/ArticleArt";
+import { ArticleCover } from "@/components/ArticleCover";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBanner } from "@/components/CtaBanner";
 import { JsonLd } from "@/components/JsonLd";
@@ -93,9 +93,20 @@ export default async function ArticlePage({ params }: Params) {
               <span><CalendarDays aria-hidden="true" /><time dateTime={article.date}>{formatDate(article.date)}</time></span>
               <span>Автор: Plaix</span>
             </div>
+            <p className="article-credit">
+              Фото обложки:{" "}
+              <a href={article.photoCredit.sourceUrl} target="_blank" rel="noopener noreferrer">
+                {article.photoCredit.author}
+              </a>
+              {" · "}
+              <a href={article.photoCredit.licenseUrl} target="_blank" rel="noopener noreferrer">
+                {article.photoCredit.license}
+              </a>
+              {" · Wikimedia Commons"}
+            </p>
           </div>
           <div className="article-header__cover">
-            <ArticleArt variant={article.cover} />
+            <ArticleCover cover={article.cover} alt={article.title} sizes="(max-width: 991px) 92vw, 600px" />
             <span>#{article.tag.name}</span>
           </div>
         </header>
@@ -188,7 +199,7 @@ export default async function ArticlePage({ params }: Params) {
             {otherArticles.map((other) => (
               <Link href={`/blog/${other.slug}`} className="related-article" key={other.slug}>
                 <div className="related-article__cover">
-                  <ArticleArt variant={other.cover} />
+                  <ArticleCover cover={other.cover} sizes="(max-width: 767px) 30vw, 145px" />
                 </div>
                 <div>
                   <span>{other.tag.name} · {other.reading}</span>

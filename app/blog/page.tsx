@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, Clock3 } from "lucide-react";
-import { ArticleArt } from "@/components/art/ArticleArt";
+import { ArticleCover } from "@/components/ArticleCover";
 import { CtaBanner } from "@/components/CtaBanner";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
@@ -74,7 +74,7 @@ export default function BlogPage() {
           {articles.map((article, index) => (
             <article className={`blog-card ${index === 0 ? "blog-card--featured" : ""}`} key={article.slug}>
               <Link href={`/blog/${article.slug}`} className="blog-card__cover" aria-label={article.title}>
-                <ArticleArt variant={article.cover} />
+                <ArticleCover cover={article.cover} sizes="(max-width: 767px) 92vw, 620px" />
                 <span className="blog-card__tag">#{article.tag.name}</span>
               </Link>
               <div className="blog-card__body">

@@ -1,13 +1,4 @@
-import {
-  Bell,
-  Check,
-  Heart,
-  MoreHorizontal,
-  Play,
-  Search,
-  SlidersHorizontal,
-  Star,
-} from "lucide-react";
+import { Check, Search, SlidersHorizontal } from "lucide-react";
 
 type Props = { variant: "web" | "mobile" | "b2b" | "subcontract" | "design" | "growth" };
 
@@ -42,43 +33,32 @@ export function ServiceArt({ variant }: Props) {
 
   if (variant === "mobile") {
     return (
-      <div className="svc-art svc-art--mobile" aria-hidden="true">
-        <div className="mob-phone mob-phone--back">
-          <div className="mob-notch" />
-          <div className="mob-screen">
-            <div className="mob-head"><span>Доставка</span><i /></div>
-            <div className="mob-banner">
-              <span>Свежее —<br />быстро</span>
-              <i><Star size={11} /></i>
-            </div>
-            <div className="mob-cats"><i /><i /><i /><i /></div>
-            <div className="mob-list">
-              <div><i /><span><b>Первый экран</b><em>каталог</em></span></div>
-              <div><i /><span><b>Второй экран</b><em>заказ</em></span></div>
-            </div>
-          </div>
-        </div>
-        <div className="mob-phone mob-phone--front">
-          <div className="mob-notch" />
-          <div className="mob-screen">
-            <div className="mob-head"><span>Каталог</span><i /></div>
-            <div className="mob-search"><Search size={11} /><span>Что найти?</span></div>
-            <div className="mob-grid">
-              <div className="mob-card mob-card--lime"><i /><b>01</b><small>выбрать</small></div>
-              <div className="mob-card mob-card--blue"><i /><b>02</b><small>заказать</small></div>
-              <div className="mob-card mob-card--white"><i /><b>03</b><small>получить</small></div>
-              <div className="mob-card mob-card--dark"><i /><b>04</b><small>вернуться</small></div>
-            </div>
-          </div>
-        </div>
-        <div className="mob-toast">
-          <span className="mob-toast-icon"><Bell size={13} /></span>
-          <span><b>Новый заказ</b><small>Уведомление в приложении</small></span>
-        </div>
-        <div className="mob-badge">
-          <span><Play size={13} fill="currentColor" /></span>
-          <span><b>iOS · Android</b><small>одна логика</small></span>
-        </div>
+      <div className="svc-art svc-art--mobile svc-art--mobile-original" aria-hidden="true">
+        <img
+          className="mobile-anim"
+          src="/images/services/mobile-app.webp"
+          alt=""
+          width={360}
+          height={662}
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          className="mobile-billet mobile-billet--green"
+          src="/images/services/billet-green.svg"
+          alt=""
+          width={100}
+          height={100}
+          loading="lazy"
+        />
+        <img
+          className="mobile-billet mobile-billet--white"
+          src="/images/services/billet-white.svg"
+          alt=""
+          width={188}
+          height={85}
+          loading="lazy"
+        />
       </div>
     );
   }
@@ -125,56 +105,30 @@ export function ServiceArt({ variant }: Props) {
 
   if (variant === "subcontract") {
     return (
-      <div className="svc-art svc-art--subcontract" aria-hidden="true">
-        <div className="sub-team">
-          <span className="sub-avatar"><i /></span>
-          <span className="sub-avatar sub-avatar--lime"><i /></span>
-          <span className="sub-avatar sub-avatar--blue"><i /></span>
-          <span className="sub-team-label">ваша команда + наша</span>
-        </div>
-        <div className="sub-term">
-          <div className="sub-term-bar">
-            <span className="sub-dots"><i /><i /><i /></span>
-            <span>feature / checkout</span>
-            <MoreHorizontal size={14} />
-          </div>
-          <div className="sub-term-body">
-            <div><span className="sub-prompt">$</span> git push origin feature</div>
-            <div><span className="sub-ok">✓</span> review passed</div>
-            <div><span className="sub-ok">✓</span> tests 24 / 24</div>
-            <div className="sub-progress"><i /></div>
-          </div>
-        </div>
-        <div className="sub-sticker">
-          <span><Check size={12} /></span>
-          <span>в вашем репозитории</span>
-        </div>
+      <div className="svc-art svc-art--subcontract svc-art--subcontract-original" aria-hidden="true">
+        <img
+          src="/images/services/subcontract.webp"
+          alt=""
+          width={470}
+          height={367}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     );
   }
 
   if (variant === "design") {
     return (
-      <div className="svc-art svc-art--design" aria-hidden="true">
-        <div className="design-canvas">
-          <div className="design-card design-card--back">
-            <div className="design-wire"><i /><i /><i /></div>
-            <div className="design-lines"><span /><span /><span /></div>
-          </div>
-          <div className="design-card design-card--mid">
-            <div className="design-avatar" />
-            <div className="design-lines"><span /><span /></div>
-            <div className="design-button">начать</div>
-          </div>
-          <div className="design-card design-card--front">
-            <div className="design-front-top"><span>UI / UX</span><i>↗</i></div>
-            <div className="design-swatches"><i /><i /><i /><i /></div>
-            <div className="design-front-bars"><span /><span /><span /></div>
-          </div>
-          <svg className="design-cursor" viewBox="0 0 28 32" aria-hidden="true">
-            <path d="M3 2l20 14-9 2-4 10L3 2z" fill="#d4ff5f" stroke="#111111" strokeWidth="2" />
-          </svg>
-        </div>
+      <div className="svc-art svc-art--design svc-art--design-original" aria-hidden="true">
+        <img
+          src="/images/services/design-form.webp"
+          alt=""
+          width={239}
+          height={273}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     );
   }

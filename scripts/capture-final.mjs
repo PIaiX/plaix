@@ -31,9 +31,26 @@ for (const sub of ["desktop", "mobile", "account"]) {
 const browser = await chromium.launch({ executablePath: chrome, headless: true });
 const created = [];
 
+async function loadLazyImages(page) {
+  await page.evaluate(async () => {
+    const step = Math.max(Math.round(window.innerHeight * 0.72), 520);
+    const total = document.documentElement.scrollHeight;
+    for (let y = 0; y <= total; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((resolve) => setTimeout(resolve, 110));
+    }
+    window.scrollTo(0, 0);
+    await new Promise((resolve) => setTimeout(resolve, 260));
+  });
+  await page
+    .waitForFunction(() => Array.from(document.images).every((img) => img.complete), { timeout: 6000 })
+    .catch(() => {});
+}
+
 async function shot(page, relativePath, { fullPage = false, png = false } = {}) {
   const target = path.join(outRoot, `${relativePath}.${png ? "png" : "jpg"}`);
   fs.mkdirSync(path.dirname(target), { recursive: true });
+  if (fullPage) await loadLazyImages(page);
   await page.screenshot({
     path: target,
     fullPage,
@@ -80,6 +97,7 @@ try {
     ["brief", "/brief", true],
     ["login", "/login", true],
     ["privacy", "/privacy", true],
+    ["credits", "/credits", true],
     ["not-found", "/404-page", false],
   ];
   for (const [name, route, fullPage] of publicPages) {

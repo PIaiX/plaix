@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, Clock3 } from "lucide-react";
-import { ArticleArt } from "@/components/art/ArticleArt";
+import { ArticleCover } from "@/components/ArticleCover";
 import { articles } from "@/lib/articles";
 import { formatDate } from "@/lib/format";
 
@@ -38,7 +38,7 @@ export function HomeNews() {
       <aside className="home-news__preview" aria-label="Анонс материала">
         <Link href={`/blog/${article.slug}`} className="news-preview">
           <div className="news-preview__cover">
-            <ArticleArt variant={article.cover} />
+            <ArticleCover cover={article.cover} sizes="(max-width: 767px) 92vw, 620px" />
             <span className="news-preview__tag">#{article.tag.name}</span>
           </div>
           <div className="news-preview__meta">

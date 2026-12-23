@@ -4,6 +4,15 @@ export type ArticleSection = {
   bullets?: string[];
 };
 
+export type ArticleCover = "dating" | "platform" | "online";
+
+export type PhotoCredit = {
+  author: string;
+  license: string;
+  licenseUrl: string;
+  sourceUrl: string;
+};
+
 export type Article = {
   id: number;
   slug: string;
@@ -14,7 +23,8 @@ export type Article = {
   dateModified: string;
   dateLabel: string;
   reading: string;
-  cover: "dating" | "platform" | "online";
+  cover: ArticleCover;
+  photoCredit: PhotoCredit;
   lead: string;
   keyPoints: string[];
   sections: ArticleSection[];
@@ -41,6 +51,13 @@ export const articles: Article[] = [
     dateLabel: "15 сентября 2023",
     reading: "4 мин",
     cover: "dating",
+    photoCredit: {
+      author: "Shixart1985",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Couple_share_a_drink_at_a_cafe_table_during_an_evening_outing.jpg",
+    },
     lead:
       "После ухода нескольких крупных сервисов знакомств аудитория не исчезла — она начала искать альтернативы. Для продуктовых команд это одновременно окно возможностей и проверка на зрелость.",
     keyPoints: [
@@ -98,6 +115,13 @@ export const articles: Article[] = [
     dateLabel: "28 августа 2023",
     reading: "3 мин",
     cover: "platform",
+    photoCredit: {
+      author: "Shixart1985",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Close-up_of_a_woman_looking_at_a_credit_card_while_working_on_her_laptop.jpg",
+    },
     lead:
       "Запуск Yoo.App показал: бизнесу нужен не набор разрозненных функций, а собранная платформа, где каталог, заказ, клиент и сотрудник работают в одном контуре. Этот же принцип мы переносим в интернет-магазины.",
     keyPoints: [
@@ -162,6 +186,13 @@ export const articles: Article[] = [
     dateLabel: "2 августа 2023",
     reading: "2 мин",
     cover: "online",
+    photoCredit: {
+      author: "DimiTalen",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Young_women_taking_a_selfie,_Place_du_Ch%C3%A2teau,_Strasbourg,_2025.jpg",
+    },
     lead:
       "«Онлайн» — наш собственный продукт, который мы запустили в мае как альтернативу привычной социальной сети. После первого этапа запуска команда возвращается к развитию платформы.",
     keyPoints: [
@@ -210,6 +241,16 @@ export const articleTags = Array.from(
 
 export function getArticle(slug: string) {
   return articles.find((article) => article.slug === slug);
+}
+
+export const articleCoverImages: Record<ArticleCover, string> = {
+  dating: "/images/articles/dating.webp",
+  platform: "/images/articles/ecommerce.webp",
+  online: "/images/articles/online.webp",
+};
+
+export function getArticleCover(cover: ArticleCover): string {
+  return articleCoverImages[cover];
 }
 
 export function getArticleByLegacyId(id: number) {

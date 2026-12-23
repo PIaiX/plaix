@@ -36,7 +36,9 @@ const css = `
   .article-tag { display: inline-block; width: max-content; padding: 9px 17px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; font-family: Consolas, monospace; font-size: 18px; color: #fff; background: rgba(4,9,17,.42); }
   .article-foot { margin-top: 22px; display: flex; align-items: center; gap: 18px; font-size: 22px; color: #d4ddee; }
   .article-foot .line { width: 88px; height: 3px; border-radius: 99px; background: #cfff83; }
-  .article-art { position: absolute; right: 38px; bottom: 26px; width: 380px; height: 290px; opacity: .95; }
+  .article-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .article-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,8,15,.97) 0%, rgba(5,8,15,.92) 38%, rgba(5,8,15,.56) 67%, rgba(5,8,15,.22) 100%); }
+  .article-top, .main { z-index: 2; }
 `;
 
 const wave = `
@@ -73,22 +75,19 @@ const articleData = [
     slug: "dating-apps-demand",
     tag: "#Продукты",
     title: "Ажиотаж вокруг приложений знакомств",
-    background: "radial-gradient(circle at 78% 46%, #4f36d8 0, transparent 44%), radial-gradient(circle at 88% 70%, #2467ff 0, transparent 36%), #0a0c1c",
-    art: `<div style="position:absolute;inset:0"><div style="position:absolute;right:150px;top:40px;width:180px;height:205px;border-radius:50% 50% 44% 44%;background:radial-gradient(circle at 38% 46%,#ffdcb8 0 16px,transparent 17px),linear-gradient(155deg,#f2bea0,#a86b58);box-shadow:0 20px 50px rgba(0,0,0,.3);transform:rotate(-5deg)"></div><div style="position:absolute;right:18px;top:70px;width:170px;height:195px;border-radius:50% 50% 44% 44%;background:radial-gradient(circle at 62% 46%,#ffdcb8 0 15px,transparent 16px),linear-gradient(155deg,#dcb8e8,#845296);box-shadow:0 20px 50px rgba(0,0,0,.3);transform:rotate(6deg)"></div><div style="position:absolute;right:155px;top:100px;width:76px;height:76px;border-radius:50%;background:#cfff83;color:#111;display:grid;place-items:center;font-size:38px">♥</div></div>`,
+    photo: "public/images/articles/dating.webp",
   },
   {
     slug: "from-foodtech-to-ecommerce",
     tag: "#Разработка",
     title: "Вкладываем свой опыт в платформу для интернет-магазинов",
-    background: "radial-gradient(circle at 22% 18%, #1a6bff 0, transparent 50%), linear-gradient(135deg,#0a38b8,#071541)",
-    art: `<div style="position:absolute;inset:20px 0 0 35px;transform:rotate(-3deg)"><div style="height:250px;border-radius:18px;background:#f4f1e8;padding:18px;color:#111;box-shadow:0 25px 50px rgba(0,0,0,.35)"><div style="font:13px Consolas,monospace;color:#6e7380;border-bottom:1px solid #d5d0c4;padding-bottom:12px">shop / витрина</div><div style="margin-top:16px;height:78px;border-radius:12px;background:linear-gradient(120deg,#075eff,#7ea8ff);padding:18px;color:#fff;font-weight:800;font-size:26px">онлайн-магазин</div><div style="display:flex;gap:10px;margin-top:14px"><div style="height:92px;flex:1;border-radius:10px;background:#ded9cc"></div><div style="height:92px;flex:1;border-radius:10px;background:#d6d1c4"></div><div style="height:92px;flex:1;border-radius:10px;background:#e7e2d6"></div></div></div></div>`,
+    photo: "public/images/articles/ecommerce.webp",
   },
   {
     slug: "online-return",
     tag: "#Новости студии",
     title: "Возвращаемся к работе над «Онлайном»",
-    background: "radial-gradient(circle at 75% 42%, #145648 0, transparent 47%), linear-gradient(135deg,#071613,#030708)",
-    art: `<div style="position:absolute;inset:0"><div style="position:absolute;right:110px;top:65px;width:200px;height:200px;border-radius:50%;border:2px dashed rgba(207,255,131,.36)"></div><div style="position:absolute;right:140px;top:94px;width:143px;height:143px;border-radius:50%;border:2px solid rgba(207,255,131,.55)"></div><div style="position:absolute;right:159px;top:114px;width:105px;height:105px;border-radius:50%;background:#cfff83;display:grid;place-items:center;color:#0c1709;font-weight:800;font-size:54px;letter-spacing:-4px">ON</div></div>`,
+    photo: "public/images/articles/online.webp",
   },
 ];
 
@@ -100,10 +99,11 @@ try {
   console.log("generated public/og-image.jpg");
 
   for (const item of articleData) {
-    const html = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>${css}</style></head><body style="background:${item.background.replaceAll('"', "&quot;")}">
-      ${wave}<div class="grid"></div>
-      <div class="top"><img src="${logo}" alt="Plaix"/><span class="label">ЖУРНАЛ PLAIX</span></div>
-      <div class="article-art">${item.art}</div>
+    const photo = `data:image/webp;base64,${fs.readFileSync(path.join(root, item.photo)).toString("base64")}`;
+    const html = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>${css}</style></head><body style="background:#070a10">
+      <img class="article-photo" src="${photo}" alt="" />
+      <div class="article-shade"></div>
+      <div class="top article-top"><img src="${logo}" alt="Plaix"/><span class="label">ЖУРНАЛ PLAIX</span></div>
       <div class="main" style="max-width:715px"><span class="article-tag">${item.tag}</span><h1 class="article-title">${item.title}</h1><div class="article-foot"><span class="line"></span><span>Статьи и новости студии · plaix.ru</span></div></div>
     </body></html>`;
     await page.setContent(html, { waitUntil: "load" });

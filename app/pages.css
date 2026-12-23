@@ -2256,3 +2256,51 @@
     font-size: 28px;
   }
 }
+
+.article-credit {
+  margin-top: 10px;
+  color: #8f9bb0;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.article-credit a {
+  color: #b9cce8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.article-credit a:hover {
+  color: var(--lime);
+}
+
+.credits-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.credits-card {
+  padding: 17px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg-elevated);
+}
+
+.credits-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.credits-card p + p {
+  margin-top: 5px;
+}
+
+.credits-card .credits-card__title {
+  margin-bottom: 6px;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+}

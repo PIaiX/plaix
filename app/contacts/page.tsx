@@ -17,7 +17,7 @@ import {
 export const metadata = pageMetadata({
   title: "Контакты Plaix — телефон, Telegram, VK и форма заявки",
   description:
-    "Свяжитесь со студией Plaix: телефон +7 (917) 255-50-60, email contact@plaix.ru, Telegram @app_plaix, VK. Оставьте заявку на разработку сайта, приложения или цифрового сервиса.",
+    "Свяжитесь со студией Plaix: телефон +7 (917) 255-50-60, email in@plaix.ru, Telegram @app_plaix, VK. Оставьте заявку на разработку сайта, приложения или цифрового сервиса.",
   path: "/contacts",
 });
 

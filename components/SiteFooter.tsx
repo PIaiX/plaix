@@ -11,6 +11,7 @@ export function SiteFooter() {
         <div className="site-footer__legal">
           <Link href="/privacy">Политика конфиденциальности</Link>
           <Link href="/consent">Согласие на обработку данных</Link>
+          <Link href="/credits">Фото и лицензии</Link>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </div>
       </div>

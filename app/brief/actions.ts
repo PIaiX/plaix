@@ -2,7 +2,9 @@
 
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { createLead } from "@/lib/db";
+import { notifyNewLead } from "@/lib/notifications";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { cleanText, validateLead, type FieldErrors } from "@/lib/validation";
 
@@ -64,6 +66,19 @@ export async function submitLead(
       consent: input.consent,
     });
     revalidatePath("/admin/leads");
+    after(async () => {
+      await notifyNewLead({
+        id: lead.id,
+        publicId: lead.publicId,
+        name: input.name,
+        contact: input.contact,
+        company: input.company || null,
+        service: input.service,
+        message: input.message || null,
+        source,
+        createdAt: new Date().toISOString(),
+      });
+    });
     return {
       status: "success",
       leadId: lead.publicId,
